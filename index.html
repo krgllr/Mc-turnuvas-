@@ -3,17 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KRGLLR Minecraft Turnuvası</title>
+  <title>MC Turnuva Pro</title>
   <style>
     :root{
-      --bg:#0b120b;
-      --panel:#111811;
-      --panel2:#162016;
-      --line:#39ff88;
-      --text:#eafff2;
-      --muted:#9fd8b6;
-      --gold:#ffd54a;
-      --danger:#ff7b7b;
+      --bg1:#0f172a;
+      --bg2:#111827;
+      --panel:#161f2d;
+      --panel2:#0f1722;
+      --line:#22c55e;
+      --line2:#86efac;
+      --text:#f8fafc;
+      --muted:#94a3b8;
+      --gold:#facc15;
+      --danger:#ef4444;
+      --card:rgba(255,255,255,.04);
     }
 
     *{box-sizing:border-box}
@@ -21,66 +24,64 @@
     body{
       margin:0;
       font-family:Arial, Helvetica, sans-serif;
-      background:
-        linear-gradient(rgba(0,0,0,.2), rgba(0,0,0,.35)),
-        repeating-linear-gradient(
-          0deg,
-          #0d140d 0 30px,
-          #0a110a 30px 60px
-        );
       color:var(--text);
+      background:
+        radial-gradient(circle at top, rgba(34,197,94,.08), transparent 35%),
+        linear-gradient(180deg,var(--bg1),var(--bg2));
       min-height:100vh;
     }
 
-    .header{
-      text-align:center;
-      padding:18px 12px;
-      border-bottom:2px solid rgba(57,255,136,.25);
-      box-shadow:0 0 20px rgba(57,255,136,.08);
-    }
-
-    .header h1{
-      margin:0;
-      color:var(--line);
-      text-shadow:0 0 10px rgba(57,255,136,.45);
-      font-size:clamp(24px,4vw,42px);
-    }
-
-    .header p{
-      margin:8px 0 0;
-      color:var(--muted);
-    }
-
-    #adminBtn{
-      position:fixed;
-      top:12px;
-      left:12px;
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      padding:14px 18px;
+      border-bottom:1px solid rgba(34,197,94,.18);
+      background:rgba(0,0,0,.18);
+      position:sticky;
+      top:0;
+      backdrop-filter: blur(8px);
       z-index:20;
-      display:none;
-      padding:12px 16px;
-      border:none;
-      border-radius:12px;
-      background:linear-gradient(180deg,#1e4a2d,#13311e);
-      color:#fff;
+    }
+
+    .brand{
+      font-size:clamp(22px,4vw,34px);
+      font-weight:800;
+      color:var(--line);
+      letter-spacing:.5px;
+    }
+
+    .top-right{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .user-badge{
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(34,197,94,.15);
+      color:var(--line2);
       font-weight:700;
-      cursor:pointer;
-      border:2px solid rgba(57,255,136,.45);
-      box-shadow:0 0 14px rgba(57,255,136,.18);
     }
 
     .layout{
       display:grid;
-      grid-template-columns:260px 1fr 280px;
+      grid-template-columns:280px 1fr 300px;
       gap:16px;
       padding:16px;
     }
 
     .panel{
       background:linear-gradient(180deg,var(--panel),var(--panel2));
-      border:2px solid rgba(57,255,136,.28);
-      border-radius:16px;
-      padding:14px;
-      box-shadow:0 8px 24px rgba(0,0,0,.22);
+      border:1px solid rgba(34,197,94,.16);
+      border-radius:18px;
+      padding:16px;
+      box-shadow:0 10px 30px rgba(0,0,0,.22);
     }
 
     h2,h3{
@@ -91,7 +92,7 @@
     .actions{
       display:flex;
       flex-wrap:wrap;
-      gap:8px;
+      gap:10px;
       justify-content:center;
       margin-bottom:16px;
     }
@@ -100,31 +101,56 @@
       border:none;
       border-radius:12px;
       padding:11px 15px;
-      background:linear-gradient(180deg,#42ff95,#1cc76a);
-      color:#04160c;
-      font-weight:700;
+      font-weight:800;
       cursor:pointer;
-      box-shadow:0 6px 14px rgba(57,255,136,.22);
+      background:linear-gradient(180deg,#4ade80,#22c55e);
+      color:#052e16;
     }
 
     button.secondary{
-      background:linear-gradient(180deg,#e3fff1,#aef5cb);
+      background:linear-gradient(180deg,#e2e8f0,#cbd5e1);
+      color:#0f172a;
     }
 
     button.danger{
-      background:linear-gradient(180deg,#ff9a9a,#ff6f6f);
-      color:#2b0808;
+      background:linear-gradient(180deg,#fca5a5,#ef4444);
+      color:#450a0a;
     }
 
-    input, textarea{
+    input{
       width:100%;
       padding:12px;
       border-radius:12px;
-      border:2px solid rgba(57,255,136,.18);
-      background:#0a100a;
+      border:1px solid rgba(34,197,94,.16);
+      background:#0b1220;
       color:white;
       outline:none;
       margin-top:8px;
+    }
+
+    .card,.match-card,.score-row,.log-entry,.player-item{
+      background:var(--card);
+      border:1px solid rgba(34,197,94,.12);
+      border-radius:14px;
+      padding:12px;
+      margin-bottom:10px;
+    }
+
+    .player-list,.log-box{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .player-item{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:center;
+    }
+
+    .player-name{
+      font-weight:700;
     }
 
     .small{
@@ -132,183 +158,102 @@
       font-size:13px;
     }
 
-    .card{
-      background:rgba(255,255,255,.03);
-      border:1px solid rgba(57,255,136,.15);
-      border-radius:12px;
-      padding:10px;
-      margin-bottom:10px;
+    #nextMatch{
+      color:var(--gold);
+      font-weight:800;
+      font-size:18px;
     }
 
-    .player-list{
-      display:flex;
-      flex-direction:column;
-      gap:10px;
-    }
-
-    .player-item{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
-      border:1px solid rgba(57,255,136,.16);
-      background:rgba(255,255,255,.025);
-      padding:10px;
-      border-radius:12px;
-    }
-
-    .tiny-skin{
+    .two{
       display:grid;
-      grid-template-columns:repeat(8, 8px);
-      gap:1px;
-      padding:4px;
-      background:#0a0f0a;
-      border-radius:6px;
-    }
-
-    .tiny-pixel{
-      width:8px;
-      height:8px;
-      background:#222;
-    }
-
-    .skin-grid{
-      display:grid;
-      grid-template-columns:repeat(8, 34px);
-      gap:3px;
-      justify-content:center;
-      margin-top:12px;
-      margin-bottom:12px;
-      padding:12px;
-      border-radius:14px;
-      background:#0a100a;
-      border:2px solid rgba(57,255,136,.14);
-    }
-
-    .pixel{
-      width:34px;
-      height:34px;
-      background:#222;
-      border:1px solid #333;
-      border-radius:6px;
-      cursor:pointer;
-    }
-
-    .palette{
-      display:grid;
-      grid-template-columns:repeat(4,1fr);
+      grid-template-columns:1fr 1fr;
       gap:8px;
       margin-top:10px;
     }
 
-    .swatch{
-      height:32px;
-      border-radius:10px;
-      cursor:pointer;
-      border:2px solid rgba(255,255,255,.12);
-    }
-
-    .preview{
-      display:grid;
-      grid-template-columns:repeat(8, 14px);
-      gap:2px;
-      justify-content:center;
-      margin-top:12px;
-      background:#0d130d;
-      border-radius:12px;
-      padding:10px;
-      transform:perspective(450px) rotateY(-16deg) rotateX(9deg);
-      box-shadow:16px 16px 0 rgba(0,0,0,.22);
-    }
-
-    .preview-pixel{
-      width:14px;
-      height:14px;
-      border-radius:2px;
-      background:#222;
-    }
-
-    .score-row{
-      border:1px solid rgba(57,255,136,.16);
-      border-radius:12px;
-      padding:10px;
-      margin-bottom:10px;
-      background:rgba(255,255,255,.03);
-    }
-
     .score-top{
       color:var(--gold);
+      font-weight:800;
+      border-color:rgba(250,204,21,.28);
+      box-shadow:0 0 0 1px rgba(250,204,21,.15) inset;
+    }
+
+    .welcome{
+      text-align:center;
+      padding:30px 18px;
+    }
+
+    .welcome-big{
+      font-size:clamp(28px,5vw,48px);
+      font-weight:900;
+      color:var(--line);
+      margin-bottom:10px;
+    }
+
+    .sub{
+      color:var(--muted);
+      font-size:16px;
+    }
+
+    .login-box{
+      max-width:520px;
+      margin:0 auto;
+    }
+
+    .pill{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(34,197,94,.1);
+      color:var(--line2);
+      border:1px solid rgba(34,197,94,.14);
+      font-size:12px;
       font-weight:700;
-    }
-
-    .match-card{
-      border:1px solid rgba(57,255,136,.16);
-      border-radius:14px;
-      padding:12px;
-      margin-bottom:12px;
-      background:rgba(255,255,255,.03);
-    }
-
-    .match-card strong{
-      color:#fff;
+      margin-bottom:8px;
     }
 
     .log-box{
-      display:flex;
-      flex-direction:column-reverse;
-      gap:8px;
       max-height:420px;
       overflow:auto;
-    }
-
-    .log-entry{
-      border:1px solid rgba(57,255,136,.12);
-      border-radius:10px;
-      padding:8px 10px;
-      background:rgba(255,255,255,.03);
-      color:#dfffea;
-      font-size:14px;
-    }
-
-    #nextMatch{
-      color:var(--gold);
-      font-weight:700;
-      font-size:18px;
     }
 
     @media (max-width: 980px){
       .layout{
         grid-template-columns:1fr;
       }
-      #adminBtn{
-        position:static;
-        margin:12px 16px 0;
+      .topbar{
+        align-items:flex-start;
+        flex-direction:column;
+      }
+      .top-right{
+        justify-content:flex-start;
       }
     }
   </style>
 </head>
 <body>
-  <button id="adminBtn" onclick="openAdminPanel()">👑 Admin Panel</button>
-
-  <div class="header">
-    <h1>⛏️ KRGLLR MINECRAFT TURNUVASI ⛏️</h1>
-    <p>Lig sistemi, skin tasarımı, puan tablosu ve averaj hesabı</p>
+  <div class="topbar">
+    <div class="brand">⛏️ MC Turnuva Pro</div>
+    <div class="top-right">
+      <div id="userBadge" class="user-badge">Misafir</div>
+      <button class="secondary" onclick="showAuth()">Giriş / Kayıt</button>
+      <button class="danger" onclick="logout()">Çıkış</button>
+    </div>
   </div>
 
   <div class="layout">
     <aside class="panel">
       <h3>👥 Katılanlar</h3>
       <div id="playerList" class="player-list"></div>
-      <div class="small" style="margin-top:10px;">
-        Kayıtlar bu cihazın tarayıcısında saklanır.
-      </div>
+      <div class="small">Arkadaşın katılınca burada anında görünür.</div>
     </aside>
 
     <main class="panel">
       <div class="actions">
-        <button onclick="openJoinFlow()">Turnuvaya Katıl</button>
+        <button onclick="joinTournament()">Turnuvaya Katıl</button>
         <button class="secondary" onclick="showHome()">Ana Ekran</button>
-        <button class="secondary" onclick="openScoreboard()">Puan Tablosunu Aç</button>
+        <button class="secondary" onclick="openScoreboard()">Puan Tablosu</button>
+        <button class="secondary" onclick="askAdminLogin()">👑 Admin</button>
       </div>
       <div id="mainContent"></div>
     </main>
@@ -316,28 +261,49 @@
     <aside class="panel">
       <h3>📌 Sıradaki Maç</h3>
       <div id="nextMatch">Henüz maç yok</div>
-      <hr style="border-color:rgba(57,255,136,.15); margin:14px 0;">
+      <hr style="border-color:rgba(34,197,94,.14); margin:14px 0;">
       <h3>📢 Log</h3>
       <div id="logBox" class="log-box"></div>
     </aside>
   </div>
 
-  <script>
-    const ADMIN_NAME = "KRGLLR";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      doc,
+      updateDoc,
+      setDoc,
+      getDoc,
+      getDocs,
+      deleteDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDty6NApX0Q-KciF4g4yGEV_Qy4Atfip9Y",
+      authDomain: "mc-turnuva.firebaseapp.com",
+      projectId: "mc-turnuva",
+      storageBucket: "mc-turnuva.firebasestorage.app",
+      messagingSenderId: "817811571008",
+      appId: "1:817811571008:web:790b43ab0c79773224faa5",
+      measurementId: "G-6QNR2J3PXM"
+    };
+
     const ADMIN_PASS = "kerem16";
-    const PLAYERS_KEY = "krgllr_players_v3";
-    const MATCHES_KEY = "krgllr_matches_v3";
 
-    let selectedColor = "#7bc96f";
-    let tempSkin = new Array(64).fill("#222222");
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
 
-    const palette = [
-      "#7bc96f", "#5d4037", "#f1c27d", "#2d2d2d",
-      "#1976d2", "#ef5350", "#ffd54f", "#ffffff",
-      "#8e24aa", "#26a69a", "#795548", "#000000"
-    ];
+    let usersCache = [];
+    let playersCache = [];
+    let matchesCache = [];
+    let logsCache = [];
+    let currentUser = localStorage.getItem("mc_turnuva_user") || "";
 
-    function escapeHtml(text){
+    function esc(text){
       return String(text)
         .replaceAll("&","&amp;")
         .replaceAll("<","&lt;")
@@ -346,195 +312,176 @@
         .replaceAll("'","&#39;");
     }
 
-    function getPlayers(){
-      try{
-        return JSON.parse(localStorage.getItem(PLAYERS_KEY)) || [];
-      }catch{
-        return [];
-      }
+    function updateUserBadge(){
+      document.getElementById("userBadge").textContent = currentUser ? `👤 ${currentUser}` : "Misafir";
     }
 
-    function savePlayers(players){
-      localStorage.setItem(PLAYERS_KEY, JSON.stringify(players));
-    }
-
-    function getMatches(){
-      try{
-        return JSON.parse(localStorage.getItem(MATCHES_KEY)) || [];
-      }catch{
-        return [];
-      }
-    }
-
-    function saveMatches(matches){
-      localStorage.setItem(MATCHES_KEY, JSON.stringify(matches));
-    }
-
-    function addLog(message){
-      const box = document.getElementById("logBox");
-      const div = document.createElement("div");
-      div.className = "log-entry";
-      div.textContent = message;
-      box.prepend(div);
-    }
-
-    function renderTinySkin(skin){
-      let html = `<div class="tiny-skin">`;
-      (skin || new Array(64).fill("#222222")).forEach(c=>{
-        html += `<div class="tiny-pixel" style="background:${c || '#222222'}"></div>`;
+    async function addLog(message){
+      await addDoc(collection(db, "logs"), {
+        message,
+        createdAt: Date.now()
       });
-      html += `</div>`;
-      return html;
     }
 
     function updatePlayerList(){
       const list = document.getElementById("playerList");
-      const players = getPlayers();
-
-      if(players.length === 0){
+      if(playersCache.length === 0){
         list.innerHTML = `<div class="card">Henüz katılan yok</div>`;
         return;
       }
 
-      list.innerHTML = players.map(p=>`
-        <div class="player-item">
-          <div style="display:flex;align-items:center;gap:10px;">
-            ${renderTinySkin(p.skin)}
+      list.innerHTML = playersCache
+        .slice()
+        .sort((a,b)=>a.name.localeCompare(b.name,"tr"))
+        .map(p=>`
+          <div class="player-item">
             <div>
-              <div><strong>${escapeHtml(p.name)}</strong></div>
-              <div class="small">${p.points || 0} puan</div>
+              <div class="player-name">${esc(p.name)}</div>
+              <div class="small">${p.played || 0} maç</div>
             </div>
+            <div>${p.points || 0} puan</div>
           </div>
-        </div>
-      `).join("");
+        `).join("");
+    }
+
+    function updateLogs(){
+      const box = document.getElementById("logBox");
+      box.innerHTML = logsCache
+        .slice(-30)
+        .map(l => `<div class="log-entry">${esc(l.message)}</div>`)
+        .join("");
     }
 
     function updateNextMatch(){
-      const matches = getMatches();
-      const next = matches.find(m => !m.played);
-      document.getElementById("nextMatch").textContent = next ? `${next.a} vs ${next.b}` : "Bütün maçlar bitti";
+      const next = matchesCache.find(m => !m.played);
+      document.getElementById("nextMatch").textContent =
+        next ? `${next.a} vs ${next.b}` : "Bütün maçlar bitti";
     }
 
     function showHome(){
-      const players = getPlayers();
-      const matches = getMatches();
-      const playedCount = matches.filter(m => m.played).length;
-
+      const playedCount = matchesCache.filter(m => m.played).length;
       document.getElementById("mainContent").innerHTML = `
-        <h2>Hoş Geldin</h2>
-        <div class="card">Toplam oyuncu: <strong>${players.length}</strong></div>
-        <div class="card">Toplam maç: <strong>${matches.length}</strong></div>
+        <div class="welcome">
+          <div class="pill">Canlı Sistem</div>
+          <div class="welcome-big">Minecraft Turnuva Pro</div>
+          <div class="sub">Arkadaşların katıldığında sende de anında görünür.</div>
+        </div>
+        <div class="card">Toplam oyuncu: <strong>${playersCache.length}</strong></div>
+        <div class="card">Toplam maç: <strong>${matchesCache.length}</strong></div>
         <div class="card">Oynanan maç: <strong>${playedCount}</strong></div>
-        <div class="card small">
-          Puan sistemi:<br>
-          Galibiyet = 3 puan<br>
-          Beraberlik = 1 puan<br>
-          Mağlubiyet = 0 puan
-        </div>
+        <div class="card">Puan sistemi: Galibiyet 3, beraberlik 1, mağlubiyet 0</div>
       `;
     }
+    window.showHome = showHome;
 
-    function openJoinFlow(){
-      tempSkin = new Array(64).fill("#222222");
-
+    function showAuth(){
       document.getElementById("mainContent").innerHTML = `
-        <h2>🎨 Skin Tasarla ve Katıl</h2>
-        <label>Oyuncu adı</label>
-        <input id="playerNameInput" maxlength="20" placeholder="Minecraft ismin">
-
-        <label style="display:block; margin-top:10px;">Renk seç</label>
-        <input type="color" id="colorPicker" value="${selectedColor}" onchange="selectedColor=this.value">
-
-        <div id="paletteBox" class="palette"></div>
-
-        <div id="skinGrid" class="skin-grid"></div>
-
-        <div>
-          <strong style="color:var(--line);">Önizleme</strong>
-          <div id="skinPreview" class="preview"></div>
-        </div>
-
-        <div class="actions" style="justify-content:flex-start; margin-top:14px;">
-          <button onclick="clearSkin()">Temizle</button>
-          <button class="secondary" onclick="randomSkin()">Rastgele Skin</button>
-          <button onclick="savePlayer()">Kaydet ve Katıl</button>
+        <div class="login-box">
+          <h2>🔐 Giriş / Kayıt</h2>
+          <div class="card">
+            <h3>Kayıt Ol</h3>
+            <input id="registerUser" placeholder="Kullanıcı adı">
+            <input id="registerPass" type="password" placeholder="Şifre">
+            <button style="margin-top:10px" onclick="registerUser()">Kayıt Ol</button>
+          </div>
+          <div class="card">
+            <h3>Giriş Yap</h3>
+            <input id="loginUser" placeholder="Kullanıcı adı">
+            <input id="loginPass" type="password" placeholder="Şifre">
+            <button style="margin-top:10px" onclick="loginUser()">Giriş Yap</button>
+          </div>
         </div>
       `;
-
-      buildPalette();
-      buildSkinGrid();
-      renderPreview();
     }
+    window.showAuth = showAuth;
 
-    function buildPalette(){
-      const box = document.getElementById("paletteBox");
-      box.innerHTML = "";
-      palette.forEach(color=>{
-        const swatch = document.createElement("div");
-        swatch.className = "swatch";
-        swatch.style.background = color;
-        swatch.onclick = ()=>{
-          selectedColor = color;
-          const picker = document.getElementById("colorPicker");
-          if(picker) picker.value = color;
-        };
-        box.appendChild(swatch);
-      });
-    }
+    window.registerUser = async function(){
+      const username = document.getElementById("registerUser").value.trim();
+      const password = document.getElementById("registerPass").value.trim();
 
-    function buildSkinGrid(){
-      const grid = document.getElementById("skinGrid");
-      grid.innerHTML = "";
-      tempSkin.forEach((color, i)=>{
-        const pixel = document.createElement("div");
-        pixel.className = "pixel";
-        pixel.style.background = color;
-        pixel.onclick = ()=>{
-          tempSkin[i] = selectedColor;
-          pixel.style.background = selectedColor;
-          renderPreview();
-        };
-        grid.appendChild(pixel);
-      });
-    }
-
-    function renderPreview(){
-      const preview = document.getElementById("skinPreview");
-      if(!preview) return;
-      preview.innerHTML = tempSkin.map(c => `<div class="preview-pixel" style="background:${c || '#222222'}"></div>`).join("");
-    }
-
-    function clearSkin(){
-      tempSkin = new Array(64).fill("#222222");
-      buildSkinGrid();
-      renderPreview();
-    }
-
-    function randomSkin(){
-      tempSkin = tempSkin.map(()=>palette[Math.floor(Math.random()*palette.length)]);
-      buildSkinGrid();
-      renderPreview();
-    }
-
-    function savePlayer(){
-      const input = document.getElementById("playerNameInput");
-      const name = input.value.trim();
-
-      if(!name){
-        alert("İsim gir.");
+      if(!username || !password){
+        alert("Kullanıcı adı ve şifre gir.");
         return;
       }
 
-      let players = getPlayers();
+      const id = username.toLowerCase().replaceAll(" ", "_");
+      const ref = doc(db, "users", id);
+      const snap = await getDoc(ref);
 
-      if(players.some(p => p.name.toLowerCase() === name.toLowerCase())){
-        alert("Bu isim zaten kayıtlı.");
+      if(snap.exists()){
+        alert("Bu kullanıcı adı alınmış.");
         return;
       }
 
-      players.push({
-        name: name,
-        skin: [...tempSkin],
+      await setDoc(ref, {
+        username,
+        password,
+        createdAt: Date.now()
+      });
+
+      currentUser = username;
+      localStorage.setItem("mc_turnuva_user", currentUser);
+      updateUserBadge();
+      await addLog(username + " sisteme kayıt oldu.");
+      alert("Kayıt başarılı.");
+      showHome();
+    };
+
+    window.loginUser = async function(){
+      const username = document.getElementById("loginUser").value.trim();
+      const password = document.getElementById("loginPass").value.trim();
+
+      if(!username || !password){
+        alert("Kullanıcı adı ve şifre gir.");
+        return;
+      }
+
+      const id = username.toLowerCase().replaceAll(" ", "_");
+      const snap = await getDoc(doc(db, "users", id));
+
+      if(!snap.exists()){
+        alert("Böyle bir kullanıcı yok.");
+        return;
+      }
+
+      const data = snap.data();
+      if(data.password !== password){
+        alert("Şifre yanlış.");
+        return;
+      }
+
+      currentUser = data.username;
+      localStorage.setItem("mc_turnuva_user", currentUser);
+      updateUserBadge();
+      await addLog(currentUser + " giriş yaptı.");
+      alert("Giriş başarılı.");
+      showHome();
+    };
+
+    window.logout = function(){
+      currentUser = "";
+      localStorage.removeItem("mc_turnuva_user");
+      updateUserBadge();
+      showHome();
+    };
+
+    window.joinTournament = async function(){
+      if(!currentUser){
+        alert("Önce giriş yap.");
+        showAuth();
+        return;
+      }
+
+      const exists = playersCache.some(p => p.name.toLowerCase() === currentUser.toLowerCase());
+      if(exists){
+        alert("Zaten turnuvaya katılmışsın.");
+        return;
+      }
+
+      const id = currentUser.toLowerCase().replaceAll(" ", "_");
+
+      await setDoc(doc(db, "players", id), {
+        name: currentUser,
         points: 0,
         played: 0,
         wins: 0,
@@ -544,41 +491,29 @@
         goalsAgainst: 0
       });
 
-      savePlayers(players);
-      updatePlayerList();
-      addLog(name + " turnuvaya katıldı.");
-      showHome();
+      await addLog(currentUser + " turnuvaya katıldı.");
+    };
 
-      if(name === ADMIN_NAME){
-        document.getElementById("adminBtn").style.display = "block";
-      }
-    }
-
-    function openAdminPanel(){
+    window.askAdminLogin = function(){
       const pass = prompt("Admin şifresi:");
       if(pass !== ADMIN_PASS){
         alert("Hatalı şifre.");
         return;
       }
+      openAdminPanel();
+    };
 
-      const players = getPlayers();
-
+    function openAdminPanel(){
       document.getElementById("mainContent").innerHTML = `
         <h2>👑 Admin Panel</h2>
-
         <div class="actions">
           <button onclick="createLeague()">3 Maçlık Ligi Başlat</button>
-          <button class="secondary" onclick="openScoreboard()">Puan Tablosunu Aç</button>
+          <button class="secondary" onclick="openScoreboard()">Puan Tablosu</button>
           <button class="danger" onclick="resetLeague()">Ligi Sıfırla</button>
         </div>
-
-        <div class="card">
-          Oyuncu sayısı: <strong>${players.length}</strong>
-        </div>
-
+        <div class="card">Oyuncu sayısı: <strong>${playersCache.length}</strong></div>
         <div id="adminMatches"></div>
       `;
-
       renderAdminMatches();
     }
 
@@ -591,37 +526,30 @@
       return arr;
     }
 
-    function createLeague(){
-      const players = getPlayers();
-
-      if(players.length < 4){
-        alert("3 maçlık sistem için en az 4 oyuncu gerekiyor.");
+    window.createLeague = async function(){
+      if(playersCache.length < 4){
+        alert("En az 4 oyuncu gerekiyor.");
         return;
       }
 
-      const resetPlayers = players.map(p => ({
-        ...p,
-        points: 0,
-        played: 0,
-        wins: 0,
-        draws: 0,
-        losses: 0,
-        goalsFor: 0,
-        goalsAgainst: 0
-      }));
+      for(const p of playersCache){
+        await updateDoc(doc(db, "players", p.id), {
+          points:0, played:0, wins:0, draws:0, losses:0, goalsFor:0, goalsAgainst:0
+        });
+      }
 
-      savePlayers(resetPlayers);
+      const oldMatches = await getDocs(collection(db, "matches"));
+      for(const m of oldMatches.docs){
+        await deleteDoc(doc(db, "matches", m.id));
+      }
 
-      const names = resetPlayers.map(p => p.name);
-      const matches = [];
+      const names = playersCache.map(p => p.name);
       const pairSet = new Set();
       const counts = {};
-
       names.forEach(n => counts[n] = 0);
 
       for(const player of names){
         const opponents = shuffle(names.filter(n => n !== player));
-
         for(const opponent of opponents){
           if(counts[player] >= 3) break;
           if(counts[opponent] >= 3) continue;
@@ -630,13 +558,13 @@
           if(pairSet.has(key)) continue;
 
           pairSet.add(key);
-          matches.push({
-            id: createId(),
+          await addDoc(collection(db, "matches"), {
             a: player,
             b: opponent,
             played: false,
             scoreA: null,
-            scoreB: null
+            scoreB: null,
+            createdAt: Date.now()
           });
 
           counts[player]++;
@@ -644,48 +572,33 @@
         }
       }
 
-      saveMatches(matches);
-      addLog("3 maçlık lig oluşturuldu.");
-      updatePlayerList();
-      updateNextMatch();
-      renderAdminMatches();
-
-      const hasLessThan3 = Object.values(counts).some(c => c < 3);
-      if(hasLessThan3){
-        alert("Oyuncu sayısına göre herkes için tam 3 maç oluşturmak zor oldu. En uygun fikstür yapıldı.");
-      }
-    }
-
-    function createId(){
-      return Math.random().toString(36).slice(2, 10);
-    }
+      await addLog("3 maçlık lig oluşturuldu.");
+    };
 
     function renderAdminMatches(){
       const area = document.getElementById("adminMatches");
       if(!area) return;
 
-      const matches = getMatches();
-
-      if(matches.length === 0){
+      if(matchesCache.length === 0){
         area.innerHTML = `<div class="card">Henüz lig başlatılmadı.</div>`;
         return;
       }
 
       area.innerHTML = `
         <h3>Maçlar</h3>
-        ${matches.map((m, i)=>`
+        ${matchesCache.map((m, i)=>`
           <div class="match-card">
             <strong>Maç ${i+1}</strong>
-            <div style="margin-top:8px;">${escapeHtml(m.a)} vs ${escapeHtml(m.b)}</div>
+            <div style="margin-top:8px;">${esc(m.a)} vs ${esc(m.b)}</div>
 
             ${m.played ? `
-              <div style="margin-top:10px; color:var(--gold); font-weight:700;">
+              <div style="margin-top:10px; color:var(--gold); font-weight:800;">
                 Sonuç: ${m.scoreA} - ${m.scoreB}
               </div>
             ` : `
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
-                <input id="scoreA_${m.id}" type="number" min="0" placeholder="${escapeHtml(m.a)} skoru">
-                <input id="scoreB_${m.id}" type="number" min="0" placeholder="${escapeHtml(m.b)} skoru">
+              <div class="two">
+                <input id="scoreA_${m.id}" type="number" min="0" placeholder="${esc(m.a)} skoru">
+                <input id="scoreB_${m.id}" type="number" min="0" placeholder="${esc(m.b)} skoru">
               </div>
               <button style="margin-top:10px;" onclick="saveScore('${m.id}')">Skoru Kaydet</button>
             `}
@@ -694,11 +607,8 @@
       `;
     }
 
-    function saveScore(matchId){
-      let matches = getMatches();
-      let players = getPlayers();
-
-      const match = matches.find(m => m.id === matchId);
+    window.saveScore = async function(matchId){
+      const match = matchesCache.find(m => m.id === matchId);
       if(!match || match.played) return;
 
       const scoreA = parseInt(document.getElementById(`scoreA_${match.id}`).value, 10);
@@ -709,65 +619,59 @@
         return;
       }
 
-      match.played = true;
-      match.scoreA = scoreA;
-      match.scoreB = scoreB;
+      const aPlayer = playersCache.find(p => p.name === match.a);
+      const bPlayer = playersCache.find(p => p.name === match.b);
+      if(!aPlayer || !bPlayer) return;
 
-      players = players.map(p => {
-        if(p.name === match.a){
-          const updated = {
-            ...p,
-            played: (p.played || 0) + 1,
-            goalsFor: (p.goalsFor || 0) + scoreA,
-            goalsAgainst: (p.goalsAgainst || 0) + scoreB
-          };
+      let aData = {
+        played:(aPlayer.played || 0) + 1,
+        wins:aPlayer.wins || 0,
+        draws:aPlayer.draws || 0,
+        losses:aPlayer.losses || 0,
+        goalsFor:(aPlayer.goalsFor || 0) + scoreA,
+        goalsAgainst:(aPlayer.goalsAgainst || 0) + scoreB,
+        points:aPlayer.points || 0
+      };
 
-          if(scoreA > scoreB){
-            updated.points = (updated.points || 0) + 3;
-            updated.wins = (updated.wins || 0) + 1;
-          }else if(scoreA === scoreB){
-            updated.points = (updated.points || 0) + 1;
-            updated.draws = (updated.draws || 0) + 1;
-          }else{
-            updated.losses = (updated.losses || 0) + 1;
-          }
-          return updated;
-        }
+      let bData = {
+        played:(bPlayer.played || 0) + 1,
+        wins:bPlayer.wins || 0,
+        draws:bPlayer.draws || 0,
+        losses:bPlayer.losses || 0,
+        goalsFor:(bPlayer.goalsFor || 0) + scoreB,
+        goalsAgainst:(bPlayer.goalsAgainst || 0) + scoreA,
+        points:bPlayer.points || 0
+      };
 
-        if(p.name === match.b){
-          const updated = {
-            ...p,
-            played: (p.played || 0) + 1,
-            goalsFor: (p.goalsFor || 0) + scoreB,
-            goalsAgainst: (p.goalsAgainst || 0) + scoreA
-          };
+      if(scoreA > scoreB){
+        aData.points += 3;
+        aData.wins += 1;
+        bData.losses += 1;
+      } else if(scoreB > scoreA){
+        bData.points += 3;
+        bData.wins += 1;
+        aData.losses += 1;
+      } else {
+        aData.points += 1;
+        bData.points += 1;
+        aData.draws += 1;
+        bData.draws += 1;
+      }
 
-          if(scoreB > scoreA){
-            updated.points = (updated.points || 0) + 3;
-            updated.wins = (updated.wins || 0) + 1;
-          }else if(scoreA === scoreB){
-            updated.points = (updated.points || 0) + 1;
-            updated.draws = (updated.draws || 0) + 1;
-          }else{
-            updated.losses = (updated.losses || 0) + 1;
-          }
-          return updated;
-        }
-
-        return p;
+      await updateDoc(doc(db, "matches", match.id), {
+        played: true,
+        scoreA,
+        scoreB
       });
 
-      savePlayers(players);
-      saveMatches(matches);
+      await updateDoc(doc(db, "players", aPlayer.id), aData);
+      await updateDoc(doc(db, "players", bPlayer.id), bData);
 
-      addLog(`Maç sonucu: ${match.a} ${scoreA}-${scoreB} ${match.b}`);
-      updatePlayerList();
-      updateNextMatch();
-      renderAdminMatches();
-    }
+      await addLog(`Maç sonucu: ${match.a} ${scoreA}-${scoreB} ${match.b}`);
+    };
 
-    function openScoreboard(){
-      const players = [...getPlayers()].sort((a, b) => {
+    window.openScoreboard = function(){
+      const players = [...playersCache].sort((a, b) => {
         const pointDiff = (b.points || 0) - (a.points || 0);
         if(pointDiff !== 0) return pointDiff;
 
@@ -786,7 +690,7 @@
         <h2>🏆 Puan Tablosu</h2>
         ${players.length ? players.map((p, index)=>`
           <div class="score-row ${index === 0 ? 'score-top' : ''}">
-            <strong>${index+1}. ${escapeHtml(p.name)}</strong><br>
+            <strong>${index+1}. ${esc(p.name)}</strong><br>
             O: ${p.played || 0} |
             G: ${p.wins || 0} |
             B: ${p.draws || 0} |
@@ -798,52 +702,63 @@
           </div>
         `).join("") : `<div class="card">Henüz oyuncu yok</div>`}
       `;
-    }
+    };
 
-    function resetLeague(){
-      const players = getPlayers().map(p => ({
-        ...p,
-        points: 0,
-        played: 0,
-        wins: 0,
-        draws: 0,
-        losses: 0,
-        goalsFor: 0,
-        goalsAgainst: 0
-      }));
+    window.resetLeague = async function(){
+      for(const p of playersCache){
+        await updateDoc(doc(db, "players", p.id), {
+          points:0, played:0, wins:0, draws:0, losses:0, goalsFor:0, goalsAgainst:0
+        });
+      }
 
-      savePlayers(players);
-      saveMatches([]);
-      addLog("Lig ve puanlar sıfırlandı.");
+      const oldMatches = await getDocs(collection(db, "matches"));
+      for(const m of oldMatches.docs){
+        await deleteDoc(doc(db, "matches", m.id));
+      }
+
+      await addLog("Lig sıfırlandı.");
+      openAdminPanel();
+    };
+
+    onSnapshot(collection(db, "users"), (snap) => {
+      usersCache = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+    });
+
+    onSnapshot(collection(db, "players"), (snap) => {
+      playersCache = snap.docs.map(d => ({ id:d.id, ...d.data() }));
       updatePlayerList();
+
+      const title = document.querySelector("#mainContent h2");
+      if(title && title.textContent === "🏆 Puan Tablosu"){
+        openScoreboard();
+      }
+    });
+
+    onSnapshot(collection(db, "matches"), (snap) => {
+      matchesCache = snap.docs
+        .map(d => ({ id:d.id, ...d.data() }))
+        .sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+
       updateNextMatch();
-      openAdminPanelDirect();
-    }
 
-    function openAdminPanelDirect(){
-      const players = getPlayers();
+      if(document.getElementById("adminMatches")){
+        renderAdminMatches();
+      }
 
-      document.getElementById("mainContent").innerHTML = `
-        <h2>👑 Admin Panel</h2>
+      const title = document.querySelector("#mainContent h2");
+      if(!title || title.textContent === "Hoş Geldin"){
+        showHome();
+      }
+    });
 
-        <div class="actions">
-          <button onclick="createLeague()">3 Maçlık Ligi Başlat</button>
-          <button class="secondary" onclick="openScoreboard()">Puan Tablosunu Aç</button>
-          <button class="danger" onclick="resetLeague()">Ligi Sıfırla</button>
-        </div>
+    onSnapshot(collection(db, "logs"), (snap) => {
+      logsCache = snap.docs
+        .map(d => d.data())
+        .sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+      updateLogs();
+    });
 
-        <div class="card">
-          Oyuncu sayısı: <strong>${players.length}</strong>
-        </div>
-
-        <div id="adminMatches"></div>
-      `;
-
-      renderAdminMatches();
-    }
-
-    updatePlayerList();
-    updateNextMatch();
+    updateUserBadge();
     showHome();
   </script>
 </body>
